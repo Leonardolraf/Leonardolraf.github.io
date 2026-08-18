@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-idioma="pt">
+<head>
+<meta charset="utf-8">
+
+<!-- ==========================================================================
+     Script de arranque (precisa rodar antes da primeira pintura)
+     1. Marca <html class="js">: sem essa classe a folha de estilo desliga o
+        estado inicial de .revelar, o que evita pagina em branco sem JS.
+     2. Resolve o idioma (?lang= > localStorage > pt) e ja escreve
+        data-idioma / lang, evitando o piscar de portugues para quem vem
+        do index.html em ingles.
+     O valor resolvido fica em window.__IDIOMA_INICIAL__ para o main.js.
+     ========================================================================== -->
+<script>
+(function () {
+  'use strict';
+  var raiz = document.documentElement;
+  raiz.classList.add('js');
+
+  var idioma = 'pt';
+  try {
+    var parametro = new URLSearchParams(window.location.search).get('lang');
+    if (parametro === 'pt' || parametro === 'en') {
+      idioma = parametro;
+    } else {
+      var salvo = window.localStorage.getItem('lang');
+      if (salvo === 'pt' || salvo === 'en') idioma = salvo;
+    }
+  } catch (erro) {
+    /* URL ou localStorage indisponiveis: segue em portugues */
+  }
+
+  raiz.setAttribute('data-idioma', idioma);
+  raiz.setAttribute('lang', idioma === 'en' ? 'en' : 'pt-BR');
+  window.__IDIOMA_INICIAL__ = idioma;
+})();
+</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="metaTitulo">Leonardo Rodrigues — Desenvolvedor Full-Stack</title>
+<meta name="description" data-i18n-attr="content:metaDescricao" content="Portfolio de Leonardo Rodrigues, concluindo Engenharia de Software (2026.2) e desenvolvedor full-stack em Brasília. Projetos em TypeScript, React, Node, NestJS, Java e Python.">
+<meta name="author" content="Leonardo Rodrigues Amorim Filho">
+<meta name="theme-color" content="#05050a">
+<meta name="color-scheme" content="dark">
+
+<!-- Favicon inline (mesmo monograma do index.html, sem arquivo externo) -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2305050a'/%3E%3Cg fill='none' stroke='%238300ff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 11 L7 16 L12 21'/%3E%3Cpath d='M20 11 L25 16 L20 21'/%3E%3C/g%3E%3C/svg%3E">
+
+<!-- Versoes por idioma da mesma pagina -->
+<link rel="alternate" hreflang="pt-BR" href="portfolio.html?lang=pt">
+<link rel="alternate" hreflang="en" href="portfolio.html?lang=en">
+<link rel="alternate" hreflang="x-default" href="index.html">
+
+<!-- Open Graph / Twitter (o main.js atualiza titulo, descricao e locale) -->
+<meta property="og:type" content="website">
+<meta property="og:title" id="og-titulo" data-i18n-attr="content:metaTitulo" content="Leonardo Rodrigues — Desenvolvedor Full-Stack">
+<meta property="og:description" id="og-descricao" data-i18n-attr="content:metaDescricao" content="Portfolio de Leonardo Rodrigues, concluindo Engenharia de Software (2026.2) e desenvolvedor full-stack em Brasília.">
+<meta property="og:locale" id="og-locale" content="pt_BR">
+<meta property="og:site_name" content="Leonardo Rodrigues">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" id="twitter-titulo" data-i18n-attr="content:metaTitulo" content="Leonardo Rodrigues — Desenvolvedor Full-Stack">
+<meta name="twitter:description" id="twitter-descricao" data-i18n-attr="content:metaDescricao" content="Portfolio de Leonardo Rodrigues, concluindo Engenharia de Software (2026.2) e desenvolvedor full-stack em Brasília.">
+
+<!-- Fontes: unica dependencia externa do site -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+<!-- Atalho de teclado para pular a navegacao -->
+<a class="pular-para-conteudo" href="#conteudo" data-i18n="pularParaConteudo">Pular para o conteúdo</a>
+
+<!-- ==========================================================================
+     CABECALHO FIXO
+     O main.js adiciona .rolado ao rolar a pagina.
+     ========================================================================== -->
+<header class="cabecalho" id="cabecalho">
+  <div class="container cabecalho__interno">
+
+    <!-- Marca: monograma em SVG, sem foto -->
+    <a class="marca" href="#home" aria-label="Leonardo Rodrigues">
+      <span class="marca__logo" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <g fill="none" stroke="#8300ff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 8 L5 16 L12 24"></path>
+            <path d="M20 8 L27 16 L20 24"></path>
+          </g>
+          <path d="M18.4 6.4 L13.6 25.6" fill="none" stroke="#AD11FF" stroke-width="2.4" stroke-linecap="round"></path>
+        </svg>
+      </span>
+      <span class="marca__texto">Leonardo<span class="marca__ponto">.</span></span>
+    </a>
+
+    <!-- Navegacao + seletor de idioma (no mobile viram o painel lateral).
+         Os numeros 01. 02. 03. sao gerados por contador CSS. -->
+    <nav class="nav" id="nav-principal" data-i18n-attr="aria-label:ariaNavPrincipal" aria-label="Navegação principal">
+      <ul class="nav__lista">
+        <li><a class="nav__link" href="#home" data-i18n="navHome">Início</a></li>
+        <li><a class="nav__link" href="#sobre" data-i18n="navSobre">Sobre</a></li>
+        <li><a class="nav__link" href="#trajetoria" data-i18n="navTrajetoria">Trajetória</a></li>
+        <li><a class="nav__link" href="#skills" data-i18n="navSkills">Skills</a></li>
+        <li><a class="nav__link" href="#projetos" data-i18n="navProjetos">Projetos</a></li>
+        <li><a class="nav__link" href="#contato" data-i18n="navContato">Contato</a></li>
+      </ul>
+
+      <div class="seletor-idioma" id="seletor-idioma" role="group" data-i18n-attr="aria-label:idiomaLabel" aria-label="Idioma">
+        <button type="button" class="seletor-idioma__opcao ativo" id="idioma-pt" data-idioma-opcao="pt" aria-pressed="true" lang="pt-BR">PT</button>
+        <button type="button" class="seletor-idioma__opcao" id="idioma-en" data-idioma-opcao="en" aria-pressed="false" lang="en">EN</button>
+      </div>
+    </nav>
+
+    <!-- Hamburger: as 3 linhas precisam ser os unicos filhos (o CSS usa nth-child) -->
+    <button type="button" class="botao-menu" id="botao-menu" aria-expanded="false" aria-controls="nav-principal" data-i18n-attr="aria-label:menuAbrir" aria-label="Abrir menu">
+      <span class="botao-menu__linha"></span>
+      <span class="botao-menu__linha"></span>
+      <span class="botao-menu__linha"></span>
+    </button>
+
+  </div>
+</header>
+
+<!-- Fundo escuro do menu mobile (visivel via body.menu-aberto) -->
+<div class="sobreposicao-menu" id="sobreposicao-menu" aria-hidden="true"></div>
+
+<main id="conteudo" tabindex="-1">
+
+  <!-- ========================================================================
+       01. HERO
+       Coluna esquerda: rotulo, titulo, descricao, CTAs e metadados.
+       Coluna direita: orbe de gradiente + janela de codigo. Sem foto.
+       ======================================================================== -->
+  <section class="heroi" id="home">
+    <div class="container heroi__grade">
+
+      <div class="heroi__conteudo">
+        <p class="heroi__rotulo revelar" data-i18n="heroEyebrow" style="--delay:0ms">DESENVOLVEDOR FULL-STACK</p>
+
+        <h1 class="heroi__titulo revelar" style="--delay:80ms">
+          <span data-i18n="heroTitulo1">Olá, eu sou o</span>
+          <span class="heroi__nome" data-i18n="heroNome">Leonardo</span>
+          <span class="heroi__frase" data-i18n="heroTitulo2">Eu construo software que resolve problemas reais.</span>
+        </h1>
+
+        <p class="heroi__descricao revelar" data-i18n="heroSub" style="--delay:160ms">Concluindo Engenharia de Software (2026.2) e desenvolvedor full-stack em Brasília. Trabalho com TypeScript, React, Node e Java — do banco de dados à interface.</p>
+
+        <div class="heroi__acoes revelar" style="--delay:240ms">
+          <a class="btn btn--primario" href="#projetos">
+            <span data-i18n="ctaProjetos">Ver meus projetos</span>
+            <svg class="btn__icone" viewBox="0 0 20 20" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M10 3.5v13M4.5 11l5.5 5.5L15.5 11"></path>
+            </svg>
+          </a>
+          <a class="btn btn--fantasma" href="https://github.com/Leonardolraf" target="_blank" rel="noopener noreferrer">
+            <svg class="btn__icone icone-marca" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.03 11.03 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.05.78 2.12 0 1.53-.01 2.77-.01 3.15 0 .31.21.68.8.56C20.21 21.38 23.5 17.07 23.5 12 23.5 5.73 18.27.5 12 .5Z"></path>
+            </svg>
+            <span data-i18n="ctaGithub">GitHub</span>
+            <span class="sr-apenas" data-i18n="projetoAbrirEmNovaAba">abre em nova aba</span>
+          </a>
+        </div>
+
+        <p class="heroi__meta revelar" style="--delay:320ms">
+          <span class="heroi__meta-item">
+            <svg viewBox="0 0 20 20" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M10 18s6-5.2 6-9.5a6 6 0 1 0-12 0C4 12.8 10 18 10 18Z"></path>
+              <circle cx="10" cy="8.5" r="2.2"></circle>
+            </svg>
+            <span data-i18n="sobreLocalValor">Brasília, DF — Brasil</span>
+          </span>
+          <span class="heroi__meta-item">
+            <svg viewBox="0 0 20 20" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M2 7.5 10 4l8 3.5-8 3.5-8-3.5Z"></path>
+              <path d="M5.5 9.2v3.6c0 1.2 2 2.2 4.5 2.2s4.5-1 4.5-2.2V9.2"></path>
+            </svg>
+            <span data-i18n="sobreFormacaoValor">Engenharia de Software — conclusão em 2026.2</span>
+          </span>
+        </p>
+      </div>
+
+      <div class="heroi__visual revelar revelar--direita" style="--delay:200ms">
+        <div class="orbe" aria-hidden="true"></div>
+
+        <!-- Janela de codigo: markup estatico e bilingue.
+             Os tokens que mudam de idioma usam .txt-pt / .txt-en.
+             ATENCAO main.js: NAO sobrescreva o corpo desta janela. A chave
+             ui.heroCode existe apenas como referencia textual do mesmo trecho.
+             ATENCAO manutencao: .linha-codigo herda white-space:pre, entao os
+             elementos sao colados com o padrao "</span\n><span" para nao gerar
+             linhas em branco. Nao insira quebras dentro das linhas. -->
+        <div class="janela-codigo">
+          <div class="janela-codigo__barra">
+            <span class="bolinhas" aria-hidden="true">
+              <i class="bolinha bolinha--vermelha"></i>
+              <i class="bolinha bolinha--amarela"></i>
+              <i class="bolinha bolinha--verde"></i>
+            </span>
+            <span class="janela-codigo__arquivo" id="janela-codigo-arquivo" data-i18n="heroCodeArquivo">perfil.ts</span>
+            <span class="janela-codigo__aba" aria-hidden="true">TS</span>
+          </div>
+
+          <pre class="janela-codigo__corpo" id="janela-codigo-corpo"><code
+            ><span class="linha-codigo"><span class="linha-codigo__texto"><span class="cod-chave">const</span> <span class="cod-var">leonardo</span> <span class="cod-op">=</span> <span class="cod-pont">{</span></span></span
+            ><span class="linha-codigo" style="--recuo:1"><span class="linha-codigo__texto"><span class="cod-prop txt-pt">formacao</span><span class="cod-prop txt-en">degree</span><span class="cod-op">:</span> <span class="cod-str txt-pt">'Engenharia de Software'</span><span class="cod-str txt-en">'Software Engineering'</span><span class="cod-pont">,</span></span></span
+            ><span class="linha-codigo" style="--recuo:1"><span class="linha-codigo__texto"><span class="cod-prop txt-pt">formatura</span><span class="cod-prop txt-en">graduation</span><span class="cod-op">:</span> <span class="cod-str">'2026.2'</span><span class="cod-pont">,</span></span></span
+            ><span class="linha-codigo" style="--recuo:1"><span class="linha-codigo__texto"><span class="cod-prop txt-pt">base</span><span class="cod-prop txt-en">based</span><span class="cod-op">:</span> <span class="cod-str txt-pt">'Brasília, DF'</span><span class="cod-str txt-en">'Brasília, Brazil'</span><span class="cod-pont">,</span></span></span
+            ><span class="linha-codigo" style="--recuo:1"><span class="linha-codigo__texto"><span class="cod-prop txt-pt">foco</span><span class="cod-prop txt-en">focus</span><span class="cod-op">:</span> <span class="cod-pont">[</span><span class="cod-str">'full-stack'</span><span class="cod-pont">,</span> <span class="cod-str txt-pt">'IA'</span><span class="cod-str txt-en">'AI'</span><span class="cod-pont">,</span> <span class="cod-str txt-pt">'cibersegurança'</span><span class="cod-str txt-en">'cybersecurity'</span><span class="cod-pont">],</span></span></span
+            ><span class="linha-codigo" style="--recuo:1"><span class="linha-codigo__texto"><span class="cod-prop txt-pt">emProducao</span><span class="cod-prop txt-en">inProduction</span><span class="cod-op">:</span> <span class="cod-num">2</span></span></span
+            ><span class="linha-codigo"><span class="linha-codigo__texto"><span class="cod-pont">};</span><span class="cursor" aria-hidden="true"></span></span></span
+          ></code></pre>
+
+          <div class="janela-codigo__rodape" aria-hidden="true">
+            <span>@Leonardolraf</span>
+            <span>TypeScript</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Aviso para quem navega sem JavaScript: as grades sao preenchidas pelo
+       main.js, entao sem JS o visitante precisa saber para onde ir. -->
+  <noscript>
+    <section class="secao--compacta">
+      <div class="container">
+        <p class="subtitulo-secao">
+          <span class="txt-pt">Este portfólio usa JavaScript para montar as listas de trajetória, projetos, habilidades e certificações. Com o JavaScript desativado, a experiência profissional e a formação estão no <a href="https://www.linkedin.com/in/leonardo-lraf/" target="_blank" rel="noopener noreferrer">LinkedIn</a> e os projetos completos em <a href="https://github.com/Leonardolraf" target="_blank" rel="noopener noreferrer">github.com/Leonardolraf</a>.</span>
+          <span class="txt-en">This portfolio uses JavaScript to build the experience, project, skill and certification lists. With JavaScript disabled, my professional experience and education are on <a href="https://www.linkedin.com/in/leonardo-lraf/" target="_blank" rel="noopener noreferrer">LinkedIn</a> and the full projects are at <a href="https://github.com/Leonardolraf" target="_blank" rel="noopener noreferrer">github.com/Leonardolraf</a>.</span>
+        </p>
+      </div>
+    </section>
+  </noscript>
+
+  <!-- ========================================================================
+       02. ESTATISTICAS
+       Faixa de largura total (a grade e de 4 colunas; nao caberia na coluna
+       lateral da secao Sobre). Preenchida pelo main.js a partir de SITE_DATA.stats.
+       ======================================================================== -->
+  <section class="secao secao--compacta" id="estatisticas" data-i18n-attr="aria-label:statsAria" aria-label="Números do meu percurso">
+    <div class="container">
+      <header class="cabecalho-secao revelar">
+        <p class="rotulo-secao" data-i18n="statsTitulo">Em números</p>
+      </header>
+
+      <!-- main.js: 4x <div class="estatistica revelar" style="--delay:Nms">
+                      <span class="estatistica__numero">34</span>
+                      <span class="estatistica__rotulo">Repositórios públicos</span>
+                    </div>
+           Um sufixo não numérico (ex.: "º") vai em <span class="estatistica__sufixo">.
+           Stats marcados com "naoAnimar" no data.js (ex.: "2026.2") são escritos
+           inteiros, sem contador e sem sufixo. -->
+      <div class="grade-estatisticas" id="grade-stats"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       03. SOBRE
+       Texto corrido (SITE_DATA.sobre) + ficha com os dados objetivos.
+       ======================================================================== -->
+  <section class="secao secao--dividida" id="sobre">
+    <div class="container">
+      <header class="cabecalho-secao revelar">
+        <p class="rotulo-secao" data-i18n="sobreEyebrow">SOBRE MIM</p>
+        <h2 class="titulo-secao" data-i18n="sobreTitulo">Quem está por trás do código</h2>
+        <p class="subtitulo-secao" data-i18n="sobreSub">Um pouco do meu percurso, da minha formação e do que me move como desenvolvedor.</p>
+      </header>
+
+      <div class="sobre__grade">
+        <div class="sobre__texto revelar revelar--esquerda">
+          <!-- main.js escreve SITE_DATA.sobre[idioma] aqui -->
+          <p id="sobre-texto">Estou no último semestre de Engenharia de Software na Universidade Católica de Brasília, com formatura prevista para 2026.2, e já atuo profissionalmente na área: sou Auxiliar de Tecnologia na Biomessenger, onde faço troubleshooting, manutenção e testagem de código, além de QA em maquinários de controle de fluxo de acessos em escolas. Antes disso, passei um ano e quatro meses como estagiário na Superintendência Regional da Polícia Federal no DF. Trabalho principalmente com TypeScript e React no front, Node/NestJS e Java no back, e tenho interesse forte em inteligência artificial e cibersegurança — áreas que orientaram meu TCC. Gosto de resolver problemas reais: dos meus projetos, os que mais me ensinaram foram os que alguém de fato usou.</p>
+        </div>
+
+        <dl class="ficha revelar revelar--direita" style="--delay:120ms">
+          <div class="ficha__item">
+            <dt class="ficha__rotulo" data-i18n="sobreLocalLabel">Localização</dt>
+            <dd class="ficha__valor" data-i18n="sobreLocalValor">Brasília, DF — Brasil</dd>
+          </div>
+          <div class="ficha__item">
+            <dt class="ficha__rotulo" data-i18n="sobreFormacaoLabel">Formação</dt>
+            <dd class="ficha__valor" data-i18n="sobreFormacaoValor">Engenharia de Software — conclusão em 2026.2</dd>
+          </div>
+          <div class="ficha__item">
+            <dt class="ficha__rotulo" data-i18n="sobreUniversidadeLabel">Instituição</dt>
+            <dd class="ficha__valor" data-i18n="sobreUniversidadeValor">Universidade Católica de Brasília (UCB)</dd>
+          </div>
+          <div class="ficha__item">
+            <dt class="ficha__rotulo" data-i18n="sobreFocoLabel">Áreas de interesse</dt>
+            <dd class="ficha__valor" data-i18n="sobreFocoValor">Desenvolvimento de software, inteligência artificial e cibersegurança</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       04. TRAJETÓRIA
+       Linha do tempo de experiência profissional e formação, do mais recente
+       ao mais antigo. Preenchida pelo main.js a partir de SITE_DATA.trajetoria.
+       O container é um <ol> porque a ordem é informação (cronologia); o
+       aria-label fica nele, e não na <section>, para que a seção continue
+       sendo nomeada pelo próprio <h2>.
+       ======================================================================== -->
+  <section class="secao secao--dividida" id="trajetoria">
+    <div class="container">
+      <header class="cabecalho-secao revelar">
+        <p class="rotulo-secao" data-i18n="trajetoriaRotulo">TRAJETÓRIA</p>
+        <h2 class="titulo-secao" data-i18n="trajetoriaTitulo">Onde eu já atuei</h2>
+        <p class="subtitulo-secao" data-i18n="trajetoriaSub">Experiência profissional e formação, do mais recente ao mais antigo.</p>
+      </header>
+
+      <!-- main.js: Nx <li class="linha-tempo__item revelar" style="--delay:Nms">
+                      .linha-tempo__marcador (svg briefcase | graduation)
+                      article.linha-tempo__cartao
+                        > .linha-tempo__topo (tipo + período + selo "Atual")
+                        > h3.linha-tempo__cargo
+                        > p.linha-tempo__org
+                        > p.linha-tempo__desc      (só quando desc não é null)
+                        > ul.lista-tags            (só quando há tags)
+                    </li>
+           O role="list" é proposital: com list-style:none o Safari deixa de
+           anunciar a lista, e aqui ela tem nome próprio (trajetoriaAria). -->
+      <ol class="linha-tempo" id="grade-trajetoria" role="list" data-i18n-attr="aria-label:trajetoriaAria" aria-label="Linha do tempo de experiência profissional e formação"></ol>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       05. HABILIDADES
+       Grade de 4 cards de categoria, preenchida a partir de SITE_DATA.skills.
+       ======================================================================== -->
+  <section class="secao secao--dividida" id="skills">
+    <div class="container">
+      <header class="cabecalho-secao revelar">
+        <p class="rotulo-secao" data-i18n="skillsEyebrow">STACK</p>
+        <h2 class="titulo-secao" data-i18n="skillsTitulo">Tecnologias que eu uso</h2>
+        <p class="subtitulo-secao" data-i18n="skillsSub">Separadas por área. As quatro principais de cada bloco vêm com o nível que eu realmente considero ter.</p>
+        <p class="mono" data-i18n="skillsNota">As barras representam minha própria avaliação de domínio, não uma nota oficial.</p>
+      </header>
+
+      <!-- main.js: 4x <article class="categoria-skill revelar" style="--delay:Nms">
+                        .categoria-skill__topo > .categoria-skill__icone + h3.categoria-skill__titulo
+                        .lista-niveis > 4x .skill
+                        .categoria-skill__chips > .categoria-skill__chips-rotulo + ul.lista-chips
+                      </article>
+           A classe .revelar no card e OBRIGATORIA: .visivel no ancestral e o
+           gatilho que preenche as barras (.skill__preenchimento). -->
+      <div class="grade-skills" id="grade-skills"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       06. PROJETOS EM DESTAQUE
+       Os 6 itens com destaque:true de SITE_DATA.projetos.
+       ======================================================================== -->
+  <section class="secao secao--dividida" id="projetos">
+    <div class="container">
+      <header class="cabecalho-secao revelar">
+        <p class="rotulo-secao" data-i18n="projetosEyebrow">PROJETOS</p>
+        <h2 class="titulo-secao" data-i18n="projetosTitulo">O que eu construí</h2>
+        <p class="subtitulo-secao" data-i18n="projetosSub">Seis projetos que representam bem o que sei fazer — do TCC em cibersegurança a sistemas que estão no ar.</p>
+      </header>
+
+      <!-- main.js: 6x <article class="projeto revelar" style="--delay:Nms">
+                        .projeto__capa (+ .projeto__capa--obra no HortiBox)
+                        .projeto__corpo > .projeto__topo (h3.projeto__titulo + .status)
+                                        > .projeto__descricao
+                                        > ul.projeto__destaques
+                                        > ul.lista-tags
+                                        > .projeto__acoes
+           Baluarte pode receber .projeto--largo; HortiBox recebe .projeto--wip. -->
+      <div class="grade-projetos" id="grade-projetos"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       07. FUNDAMENTOS
+       Os 3 itens com destaque:false, em cards compactos. Sem linha divisoria
+       no topo de proposito: este bloco pertence visualmente aos projetos.
+       ======================================================================== -->
+  <section class="secao--compacta" id="fundamentos">
+    <div class="container">
+      <header class="cabecalho-secao cabecalho-secao--esquerda revelar">
+        <p class="rotulo-secao" data-i18n="fundamentosEyebrow">FUNDAMENTOS</p>
+        <h2 class="titulo-secao" data-i18n="fundamentosTitulo">Exercícios de base</h2>
+        <p class="subtitulo-secao" data-i18n="fundamentosSub">Projetos menores de algoritmos, orientação a objetos e persistência.</p>
+      </header>
+
+      <!-- main.js: 3x <article class="fundamento revelar" style="--delay:Nms">
+                        .fundamento__topo > h3.fundamento__titulo
+                        p.fundamento__descricao (1 linha)
+                        ul.fundamento__tags com stack.slice(0, 3)
+                        .fundamento__rodape > a.link-repo
+           Sem capa e sem lista de destaques nestes cards. -->
+      <div class="grade-fundamentos" id="grade-fundamentos"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       08. CERTIFICACOES
+       ======================================================================== -->
+  <section class="secao secao--dividida" id="certificacoes">
+    <div class="container">
+      <header class="cabecalho-secao revelar">
+        <h2 class="titulo-secao" data-i18n="certificacoesTitulo">Certificações</h2>
+        <p class="subtitulo-secao" data-i18n="certificacoesSub">Cursos e certificados concluídos.</p>
+      </header>
+
+      <!-- main.js: 8x <article class="certificacao revelar" style="--delay:Nms">
+                        .certificacao__icone (svg "certificate")
+                        h3.certificacao__nome
+                        p.certificacao__instituicao
+                      </article> -->
+      <div class="grade-certificacoes" id="grade-certificacoes"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       09. CONTATO
+       Somente GitHub e LinkedIn. Sem formulario, sem e-mail, sem telefone.
+       ======================================================================== -->
+  <section class="secao secao--dividida" id="contato">
+    <div class="container">
+      <div class="contato revelar">
+        <p class="rotulo-secao" data-i18n="contatoEyebrow">CONTATO</p>
+        <h2 class="contato__titulo" data-i18n="contatoTitulo">Vamos conversar</h2>
+        <p class="contato__texto" data-i18n="contatoSub">Estou aberto a oportunidades, projetos e conversas sobre software. O caminho mais rápido é o LinkedIn.</p>
+
+        <div class="contato__acoes">
+
+          <a class="interesse" href="https://github.com/Leonardolraf" target="_blank" rel="noopener noreferrer">
+            <span class="interesse__icone" aria-hidden="true">
+              <svg class="icone-marca" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.03 11.03 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.05.78 2.12 0 1.53-.01 2.77-.01 3.15 0 .31.21.68.8.56C20.21 21.38 23.5 17.07 23.5 12 23.5 5.73 18.27.5 12 .5Z"></path>
+              </svg>
+            </span>
+            <div>
+              <h3 class="interesse__titulo" data-i18n="contatoGithubTitulo">GitHub</h3>
+              <p class="interesse__descricao" data-i18n="contatoGithubDesc">Código, projetos e o que estou construindo agora.</p>
+              <span class="link-repo">
+                <span data-i18n="contatoGithubAcao">Ver perfil</span>
+                <svg viewBox="0 0 20 20" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M13.5 2.5h4v4M17.5 2.5 9 11"></path>
+                  <path d="M14.5 11.5v4a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h4"></path>
+                </svg>
+              </span>
+              <span class="sr-apenas" data-i18n="projetoAbrirEmNovaAba">abre em nova aba</span>
+            </div>
+          </a>
+
+          <a class="interesse" href="https://www.linkedin.com/in/leonardo-lraf/" target="_blank" rel="noopener noreferrer">
+            <span class="interesse__icone" aria-hidden="true">
+              <svg class="icone-marca" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3.05 9h3.86v12H3.05V9Zm6.3 0h3.7v1.64h.05c.52-.94 1.79-1.93 3.68-1.93 3.94 0 4.67 2.46 4.67 5.67V21h-3.86v-5.83c0-1.39-.03-3.18-1.98-3.18-1.98 0-2.29 1.51-2.29 3.08V21H9.35V9Z"></path>
+              </svg>
+            </span>
+            <div>
+              <h3 class="interesse__titulo" data-i18n="contatoLinkedinTitulo">LinkedIn</h3>
+              <p class="interesse__descricao" data-i18n="contatoLinkedinDesc">Formação, experiência e o melhor canal para falar comigo.</p>
+              <span class="link-repo">
+                <span data-i18n="contatoLinkedinAcao">Conectar</span>
+                <svg viewBox="0 0 20 20" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M13.5 2.5h4v4M17.5 2.5 9 11"></path>
+                  <path d="M14.5 11.5v4a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h4"></path>
+                </svg>
+              </span>
+              <span class="sr-apenas" data-i18n="projetoAbrirEmNovaAba">abre em nova aba</span>
+            </div>
+          </a>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ==========================================================================
+     RODAPE
+     ========================================================================== -->
+<footer class="rodape" data-i18n-attr="aria-label:rodapeAria" aria-label="Rodapé">
+  <div class="container rodape__interno">
+    <div>
+      <p class="rodape__texto" id="rodape-direitos" data-i18n="rodapeDireitos">© 2026 Leonardo Rodrigues. Todos os direitos reservados.</p>
+      <p class="rodape__texto" data-i18n="rodapeTexto">Feito à mão com HTML, CSS e JavaScript.</p>
+    </div>
+
+    <div class="rodape__links">
+      <a class="link-social" href="https://github.com/Leonardolraf" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+        <svg class="icone-marca" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.03 11.03 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.05.78 2.12 0 1.53-.01 2.77-.01 3.15 0 .31.21.68.8.56C20.21 21.38 23.5 17.07 23.5 12 23.5 5.73 18.27.5 12 .5Z"></path>
+        </svg>
+      </a>
+      <a class="link-social" href="https://www.linkedin.com/in/leonardo-lraf/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+        <svg class="icone-marca" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3.05 9h3.86v12H3.05V9Zm6.3 0h3.7v1.64h.05c.52-.94 1.79-1.93 3.68-1.93 3.94 0 4.67 2.46 4.67 5.67V21h-3.86v-5.83c0-1.39-.03-3.18-1.98-3.18-1.98 0-2.29 1.51-2.29 3.08V21H9.35V9Z"></path>
+        </svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<!-- Voltar ao topo: o main.js liga/desliga a classe .visivel conforme o scroll -->
+<button type="button" class="voltar-ao-topo" id="voltar-ao-topo" data-i18n-attr="aria-label:voltarAoTopo|title:voltarAoTopo" aria-label="Voltar ao topo" title="Voltar ao topo">
+  <svg viewBox="0 0 20 20" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    <path d="M10 16.5v-13M4.5 9 10 3.5 15.5 9"></path>
+  </svg>
+</button>
+
+<!-- Ordem obrigatoria: os dados primeiro, o comportamento depois -->
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+
+</body>
+</html>
