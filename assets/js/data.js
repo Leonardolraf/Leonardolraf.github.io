@@ -134,6 +134,7 @@ const SITE_DATA = {
       projetoVerRepo: 'Ver repositório',
       projetoVerSite: 'Ver site',
       projetoDemoEmBreve: 'Em breve',
+      projetoCapaAlt: 'Captura da tela inicial do projeto',
       projetoAbrirEmNovaAba: 'abre em nova aba',
       projetoAriaRepo: 'Ver o repositório de {projeto} no GitHub',
       projetoAriaDemo: 'Abrir o site de {projeto}',
@@ -141,6 +142,7 @@ const SITE_DATA = {
       projetoStatusLive: 'No ar',
       projetoStatusWip: 'Em construção',
       projetoStatusRepo: 'Código disponível',
+      projetoStatusDev: 'Em desenvolvimento',
       projetoEmConstrucaoTitulo: 'Site em reconstrução',
       projetoEmConstrucaoTexto: 'O deploy saiu do ar e está sendo refeito. O código continua disponível no repositório.',
       projetoEmConstrucaoAria: 'Espaço reservado: o site deste projeto está em reconstrução',
@@ -255,6 +257,7 @@ const SITE_DATA = {
       projetoVerRepo: 'View repository',
       projetoVerSite: 'Visit site',
       projetoDemoEmBreve: 'Coming soon',
+      projetoCapaAlt: 'Screenshot of the project home screen',
       projetoAbrirEmNovaAba: 'opens in a new tab',
       projetoAriaRepo: 'View the {projeto} repository on GitHub',
       projetoAriaDemo: 'Open the {projeto} website',
@@ -262,6 +265,7 @@ const SITE_DATA = {
       projetoStatusLive: 'Live',
       projetoStatusWip: 'Under construction',
       projetoStatusRepo: 'Code available',
+      projetoStatusDev: 'In development',
       projetoEmConstrucaoTitulo: 'Site being rebuilt',
       projetoEmConstrucaoTexto: 'The deployment went offline and is being rebuilt. The code is still available in the repository.',
       projetoEmConstrucaoAria: 'Placeholder: this project website is being rebuilt',
@@ -371,7 +375,7 @@ const SITE_DATA = {
     {
       id: 'baluarte',
       nome: 'Baluarte',
-      status: 'repo',
+      status: 'dev',
       destaque: true,
       pt: {
         desc: 'Plataforma de cibersegurança desenvolvida como TCC de Engenharia de Software. Unifica varredura de vulnerabilidades OWASP Top 10, campanhas de phishing simulado e um dashboard que consolida risco técnico e humano — pensada para empresas de médio porte sem orçamento para Nessus ou KnowBe4.',
@@ -398,6 +402,8 @@ const SITE_DATA = {
 
     {
       id: 'moria-cursos',
+      imagem: 'assets/img/moria.webp',
+      imagemTipo: 'print',
       nome: 'Moriá Cursos',
       status: 'live',
       destaque: true,
@@ -428,6 +434,8 @@ const SITE_DATA = {
 
     {
       id: 'substractum',
+      imagem: 'assets/img/substractum.webp',
+      imagemTipo: 'print',
       nome: 'Substractum',
       status: 'live',
       destaque: true,
@@ -454,6 +462,8 @@ const SITE_DATA = {
 
     {
       id: 'pousada-sol-e-lua',
+      imagem: 'assets/img/pousada.webp',
+      imagemTipo: 'print',
       nome: 'Pousada Sol e Lua',
       status: 'live',
       destaque: true,
@@ -482,6 +492,8 @@ const SITE_DATA = {
       /* Pedido explicito do dono do site: card com aparencia deliberada de
          espaco reservado ate o deploy voltar ao ar. Botao de demo desabilitado. */
       id: 'hortibox',
+      imagem: 'assets/img/hortibox.webp',
+      imagemTipo: 'print',
       nome: 'HortiBox',
       status: 'wip',
       destaque: true,
@@ -509,6 +521,8 @@ const SITE_DATA = {
 
     {
       id: 'analise-risco-credito',
+      imagem: 'assets/img/ia-credito.webp',
+      imagemTipo: 'figura',
       nome: 'Análise de Risco de Crédito (IA)',
       status: 'repo',
       destaque: true,
@@ -535,6 +549,8 @@ const SITE_DATA = {
 
     {
       id: 'banco-malvader',
+      imagem: 'assets/img/banco-malvader.webp',
+      imagemTipo: 'print',
       nome: 'Banco Malvader',
       status: 'repo',
       destaque: true,

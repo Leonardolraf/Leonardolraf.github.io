@@ -2967,6 +2967,10 @@ html:not(.js) .revelar {
   }
 
   .btn:hover,
+  .btn:active,
+  .tag:hover,
+  .projeto:hover .projeto__img,
+  .projeto:focus-within .projeto__img,
   .chip:hover,
   .projeto:hover,
   .fundamento:hover,
@@ -3195,4 +3199,143 @@ html:not(.js) .revelar {
     color: #555;
     word-break: break-all;
   }
+}
+
+/* ============================================================
+   CAPAS COM CAPTURA REAL DO PROJETO
+   ============================================================ */
+
+/* A capa com imagem descarta a grade decorativa e o gradiente: quem
+   preenche o espaco agora e o print. */
+.projeto__capa--imagem {
+  padding: 0;
+  place-items: stretch;
+  background: var(--surface-2);
+}
+
+.projeto__capa--imagem::before { content: none; }
+
+.projeto__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;      /* prints preenchem a capa inteira */
+  object-position: top center;
+  display: block;
+  transform: scale(1.005); /* evita fresta de 1px na borda ao ampliar */
+  transition: transform 480ms var(--ease-suave), filter 480ms var(--ease-suave);
+  filter: saturate(.92) brightness(.88);
+}
+
+/* Graficos e diagramas ja vem encaixados sobre fundo escuro: nao podem ser
+   cortados, senao o dado perde sentido. */
+.projeto__capa--figura .projeto__img {
+  object-fit: contain;
+  object-position: center;
+  filter: saturate(.96) brightness(.95);
+}
+
+/* Veu escuro no rodape da imagem, para o card nao "brigar" com a capa */
+.projeto__capa--imagem::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 45%, rgba(5, 5, 10, .55) 100%);
+}
+
+/* Numero da vez sobre a imagem: mantem o ritmo das capas sem capa numerada */
+.projeto__numero {
+  /* Rodape da capa, nao o topo: todo site poe a propria marca no canto
+     superior esquerdo, e o selo cairia exatamente em cima dela. Embaixo o
+     veu escuro do ::after ja garante contraste. */
+  position: absolute;
+  bottom: .7rem;
+  left: .85rem;
+  z-index: 2;
+  padding: .25rem .6rem;
+  font-family: var(--fonte-mono);
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  letter-spacing: .12em;
+  color: var(--text);
+  background: rgba(5, 5, 10, .62);
+  border: 1px solid rgba(131, 0, 255, .38);
+  border-radius: var(--raio-pill);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+/* Ao passar o mouse no card, a captura ganha vida */
+.projeto:hover .projeto__img,
+.projeto:focus-within .projeto__img {
+  transform: scale(1.045);
+  filter: saturate(1) brightness(1);
+}
+
+.projeto__capa--figura .projeto:hover .projeto__img {
+  transform: scale(1.02);
+}
+
+/* Card em obra que TEM captura: mantem a borda tracejada do card, mas a capa
+   exibe a tela real em vez do aviso desenhado. */
+.projeto--wip .projeto__capa--imagem {
+  background: var(--surface-2);
+}
+
+.projeto__capa--sem-img {
+  display: grid;
+  place-items: center;
+}
+
+/* ============================================================
+   SELO: EM DESENVOLVIMENTO
+   ============================================================ */
+.status--dev {
+  color: var(--accent-3);
+  background: rgba(199, 125, 255, .12);
+  border-color: rgba(199, 125, 255, .38);
+}
+
+.status--dev .status__ponto {
+  background: var(--accent-3);
+  box-shadow: 0 0 0 3px rgba(199, 125, 255, .18);
+}
+
+/* ============================================================
+   ELEVACAO NO HOVER — botoes, tags e chips
+   ============================================================ */
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px -12px rgba(131, 0, 255, .55);
+}
+
+.btn--primario:hover {
+  box-shadow: 0 18px 44px -12px rgba(173, 17, 255, .85);
+}
+
+.btn:active {
+  transform: translateY(-1px);
+  transition-duration: 60ms;
+}
+
+.tag,
+.chip {
+  transition:
+    transform var(--dur) var(--ease),
+    background-color var(--dur) var(--ease-suave),
+    border-color var(--dur) var(--ease-suave),
+    box-shadow var(--dur) var(--ease-suave),
+    color var(--dur) var(--ease-suave);
+}
+
+.tag:hover,
+.chip:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: 0 8px 18px -10px rgba(131, 0, 255, .6);
+}
+
+.link-social:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 38px -14px rgba(131, 0, 255, .6);
 }

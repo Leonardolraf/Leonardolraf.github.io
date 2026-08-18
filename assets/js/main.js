@@ -527,7 +527,8 @@
     var mapa = {
       live: { classe: 'status--live', rotulo: ui ? ui.projetoStatusLive : '' },
       wip:  { classe: 'status--wip',  rotulo: ui ? ui.projetoStatusWip : '' },
-      repo: { classe: 'status--repo', rotulo: ui ? ui.projetoStatusRepo : '' }
+      repo: { classe: 'status--repo', rotulo: ui ? ui.projetoStatusRepo : '' },
+      dev:  { classe: 'status--dev',  rotulo: ui ? ui.projetoStatusDev : '' }
     };
     var info = mapa[status] || mapa.repo;
 
@@ -577,6 +578,36 @@
   }
 
   function criarCapaProjeto(projeto, ui, numero) {
+    /* Capa com captura real do projeto. Tem prioridade sobre os placeholders:
+       mesmo em obra, ver a tela de verdade diz mais que um aviso desenhado. */
+    if (projeto.imagem) {
+      var capaImg = criar('div', 'projeto__capa projeto__capa--imagem');
+      if (projeto.imagemTipo === 'figura') capaImg.classList.add('projeto__capa--figura');
+
+      var img = document.createElement('img');
+      img.className = 'projeto__img';
+      img.src = projeto.imagem;
+      img.alt = (ui && ui.projetoCapaAlt ? ui.projetoCapaAlt : '') + ' — ' + projeto.nome;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.width = 1200;
+      img.height = 525;
+      /* Se a imagem falhar, o card nao pode ficar com area quebrada:
+         cai para a capa numerada. */
+      img.addEventListener('error', function () {
+        capaImg.classList.add('projeto__capa--sem-img');
+        img.remove();
+        capaImg.appendChild(criar('span', 'projeto__capa-titulo', numero));
+        capaImg.appendChild(criar('span', 'projeto__capa-sub', projeto.nome));
+      });
+      capaImg.appendChild(img);
+
+      var selo = criar('span', 'projeto__numero', numero);
+      selo.setAttribute('aria-hidden', 'true');
+      capaImg.appendChild(selo);
+      return capaImg;
+    }
+
     if (projeto.status === 'wip') {
       var obra = criar('div', 'projeto__capa projeto__capa--obra');
       obra.setAttribute('role', 'img');
