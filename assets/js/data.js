@@ -402,21 +402,23 @@ const SITE_DATA = {
       status: 'live',
       destaque: true,
       pt: {
-        desc: 'Plataforma web para uma empresa de brigada de incêndio: site institucional com serviços e turmas, área do aluno com videoaulas e acompanhamento de progresso, chat interno e painéis separados para administrador, funcionário e professor.',
+        desc: 'Projeto para cliente real: plataforma web da Moriá Service, empresa de brigada de incêndio com mais de 20 anos de atuação. Reúne o site institucional com serviços e turmas, a área do aluno com videoaulas e acompanhamento de progresso, chat interno e painéis separados para administrador, funcionário e professor.',
         destaques: [
           'Controle de acesso com quatro papéis (administrador, funcionário, professor e aluno), cada um com seu próprio painel',
           '43 políticas de Row Level Security em 11 tabelas, com funções SECURITY DEFINER para evitar recursão nas regras',
           'Liberação de videoaula por usuário e registro de progresso aula a aula',
-          'Chat interno com conversas e participantes, protegido pelas mesmas regras de RLS'
+          'Chat interno com conversas e participantes, protegido pelas mesmas regras de RLS',
+          'Em produção, atendendo a operação real da empresa'
         ]
       },
       en: {
-        desc: 'Web platform for a fire brigade company: institutional site with services and class schedules, a student area with video lessons and progress tracking, internal chat, and separate dashboards for admin, staff and instructors.',
+        desc: 'Built for a real client: the web platform of Moriá Service, a fire brigade company with over 20 years in the market. It brings together the institutional site with services and class schedules, a student area with video lessons and progress tracking, internal chat, and separate dashboards for admin, staff and instructors.',
         destaques: [
           'Access control with four roles (admin, staff, instructor and student), each with its own dashboard',
           '43 Row Level Security policies across 11 tables, using SECURITY DEFINER functions to avoid recursion in the rules',
           'Per-user video lesson access and lesson-by-lesson progress tracking',
-          'Internal chat with conversations and participants, protected by the same RLS rules'
+          'Internal chat with conversations and participants, protected by the same RLS rules',
+          'In production, serving the company\'s real operation'
         ]
       },
       stack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'shadcn/ui', 'React Hook Form', 'Zod', 'Supabase', 'PostgreSQL'],
