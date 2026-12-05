@@ -32,7 +32,7 @@
   /* Ressalvas de honestidade: índices dos destaques que recebem a classe
      .projeto__destaque--ressalva. Nunca são escondidos, apenas marcados. */
   var RESSALVAS = {
-    baluarte: [3],
+    baluarte: [4],
     hortibox: [2]
   };
 

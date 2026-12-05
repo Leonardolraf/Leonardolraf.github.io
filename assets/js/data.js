@@ -378,28 +378,30 @@ const SITE_DATA = {
       status: 'live',
       destaque: true,
       pt: {
-        desc: 'Plataforma de cibersegurança desenvolvida como TCC de Engenharia de Software. Unifica varredura de vulnerabilidades OWASP Top 10, campanhas de phishing simulado e um dashboard que consolida risco técnico e humano — pensada para empresas de médio porte sem orçamento para Nessus ou KnowBe4.',
+        desc: 'Plataforma de cibersegurança desenvolvida como TCC de Engenharia de Software. Unifica as vulnerabilidades das estações de trabalho, a varredura OWASP Top 10, campanhas de phishing simulado e um dashboard que consolida risco técnico e humano — pensada para empresas de médio porte sem orçamento para Nessus ou KnowBe4.',
         destaques: [
-          '70/70 asserções de API no Newman e 29/29 casos de UI no Robot Framework, verdes contra o sistema real',
+          'Vulnerabilidades reais nas estações: um agente osquery envia o inventário de programas e o backend cruza com as bases NVD e OSV (CVE e CVSS 3.1)',
+          'Campanhas de phishing simulado com envio real de e-mail, registro de clique e reporte, e análise de anexos com ClamAV, regras YARA e VirusTotal',
+          'Mais de mil testes de backend (integração e pentest) e CI no GitHub Actions; 70/70 asserções no Newman e 29/29 casos no Robot Framework',
           'Autenticação JWT com RBAC de 3 perfis (Administrador, Analista, Colaborador)',
+          'A varredura web do OWASP Top 10 ainda é simulada: sorteia achados de um catálogo',
           '27 diagramas UML e DAS no modelo 4+1 de Kruchten',
-          'Engine de varredura e disparo de phishing são simulados — a plataforma (auth, RBAC, persistência, dashboard) é real',
-          'Mais de mil testes de backend (integração e pentest) e CI no GitHub Actions contra PostgreSQL 17 a cada pull request',
           'App mobile complementar em React Native + Expo com o módulo de phishing simulado'
         ]
       },
       en: {
-        desc: 'Cybersecurity platform built as my Software Engineering capstone project. It unifies OWASP Top 10 vulnerability scanning, simulated phishing campaigns and a dashboard consolidating technical and human risk — aimed at mid-sized companies without budget for Nessus or KnowBe4.',
+        desc: 'Cybersecurity platform built as my Software Engineering capstone project. It unifies workstation vulnerabilities, OWASP Top 10 scanning, simulated phishing campaigns and a dashboard consolidating technical and human risk — aimed at mid-sized companies without budget for Nessus or KnowBe4.',
         destaques: [
-          '70/70 API assertions in Newman and 29/29 UI cases in Robot Framework, green against the real system',
+          'Real workstation vulnerabilities: an osquery agent sends the installed software inventory and the backend matches it against the NVD and OSV databases (CVE and CVSS 3.1)',
+          'Simulated phishing campaigns with real e-mail delivery, click and report tracking, plus attachment analysis with ClamAV, YARA rules and VirusTotal',
+          'Over a thousand backend tests (integration and pentest) and GitHub Actions CI; 70/70 assertions in Newman and 29/29 cases in Robot Framework',
           'JWT authentication with 3-role RBAC (Admin, Analyst, Collaborator)',
+          'The OWASP Top 10 web scan is still simulated: it draws findings from a catalog',
           '27 UML diagrams and a 4+1 Kruchten architecture document',
-          'Scanning and phishing engines are simulated — the platform itself (auth, RBAC, persistence, dashboard) is real',
-          'Over a thousand backend tests (integration and pentest) and GitHub Actions CI against PostgreSQL 17 on every pull request',
           'Companion mobile app in React Native + Expo with the simulated phishing module'
         ]
       },
-      stack: ['React 18', 'TypeScript', 'TailwindCSS', 'Node.js', 'Express', 'Prisma', 'PostgreSQL', 'JWT', 'Docker', 'Postman/Newman', 'Robot Framework', 'Playwright', 'GitHub Actions'],
+      stack: ['React 18', 'TypeScript', 'TailwindCSS', 'Node.js', 'Express', 'Prisma', 'PostgreSQL', 'JWT', 'osquery', 'ClamAV', 'Docker', 'Postman/Newman', 'Robot Framework', 'Playwright', 'GitHub Actions'],
       repo: 'https://github.com/Leonardolraf/Baluarte',
       demo: 'https://baluarte-security.vercel.app'
     },
