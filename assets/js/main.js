@@ -633,6 +633,12 @@
     return capa;
   }
 
+  /* Nome no idioma ativo: "nomeEn" e opcional e so vale para EN. */
+  function comNomeLocalizado(projeto, idioma) {
+    if (idioma !== 'en' || !projeto.nomeEn) return projeto;
+    return Object.assign({}, projeto, { nome: projeto.nomeEn });
+  }
+
   function renderizarProjetos(ui, idioma) {
     var container = pegarContainer('grade-projetos');
     if (!container || !DADOS || !Array.isArray(DADOS.projetos)) return;
@@ -641,6 +647,7 @@
 
     DADOS.projetos.filter(function (p) { return p.destaque === true; })
       .forEach(function (projeto, indice) {
+        projeto = comNomeLocalizado(projeto, idioma);
         var conteudo = projeto[idioma] || projeto.pt || {};
         var numero = (indice + 1) < 10 ? '0' + (indice + 1) : String(indice + 1);
 
@@ -734,6 +741,7 @@
 
     DADOS.projetos.filter(function (p) { return p.destaque === false; })
       .forEach(function (projeto, indice) {
+        projeto = comNomeLocalizado(projeto, idioma);
         var conteudo = projeto[idioma] || projeto.pt || {};
 
         var card = criar('article', 'fundamento revelar');

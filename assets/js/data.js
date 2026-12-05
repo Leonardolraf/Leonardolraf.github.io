@@ -123,10 +123,10 @@ const SITE_DATA = {
       /* projetos */
       projetosEyebrow: 'PROJETOS',
       projetosTitulo: 'O que eu construí',
-      projetosSub: 'Seis projetos que representam bem o que sei fazer — do TCC em cibersegurança a sistemas que estão no ar.',
+      projetosSub: 'Os projetos que representam bem o que sei fazer — do TCC em cibersegurança a sistemas no ar e ao que estou construindo agora.',
       fundamentosEyebrow: 'FUNDAMENTOS',
       fundamentosTitulo: 'Exercícios de base',
-      fundamentosSub: 'Projetos menores de algoritmos, orientação a objetos e persistência.',
+      fundamentosSub: 'Projetos menores de algoritmos, orientação a objetos, persistência e apps mobile.',
 
       /* cards de projeto */
       projetoDestaquesTitulo: 'Destaques',
@@ -246,10 +246,10 @@ const SITE_DATA = {
       /* projetos */
       projetosEyebrow: 'PROJECTS',
       projetosTitulo: 'What I have built',
-      projetosSub: 'Six projects that represent what I can do — from my cybersecurity capstone to systems running in production.',
+      projetosSub: 'The projects that represent what I can do — from my cybersecurity capstone to systems in production and what I am building right now.',
       fundamentosEyebrow: 'FOUNDATIONS',
       fundamentosTitulo: 'Fundamentals practice',
-      fundamentosSub: 'Smaller projects on algorithms, object-oriented design and persistence.',
+      fundamentosSub: 'Smaller projects on algorithms, object-oriented design, persistence and mobile apps.',
 
       /* cards de projeto */
       projetoDestaquesTitulo: 'Highlights',
@@ -299,7 +299,7 @@ const SITE_DATA = {
      for true, apenas escrever o texto inteiro (sem contador, sem sufixo).
   --------------------------------------------------------------------- */
   stats: [
-    { valor: '34', pt: 'Repositórios públicos', en: 'Public repositories', icone: 'repo' },
+    { valor: '39', pt: 'Repositórios públicos', en: 'Public repositories', icone: 'repo' },
     { valor: '2', pt: 'Aplicações em produção', en: 'Applications in production', icone: 'rocket' },
     { valor: '2026.2', naoAnimar: true, pt: 'Formatura em Eng. de Software', en: 'Graduating in Software Engineering', icone: 'graduation' },
     { valor: '8', pt: 'Certificações', en: 'Certifications', icone: 'certificate' }
@@ -375,7 +375,7 @@ const SITE_DATA = {
     {
       id: 'baluarte',
       nome: 'Baluarte',
-      status: 'dev',
+      status: 'live',
       destaque: true,
       pt: {
         desc: 'Plataforma de cibersegurança desenvolvida como TCC de Engenharia de Software. Unifica varredura de vulnerabilidades OWASP Top 10, campanhas de phishing simulado e um dashboard que consolida risco técnico e humano — pensada para empresas de médio porte sem orçamento para Nessus ou KnowBe4.',
@@ -383,7 +383,9 @@ const SITE_DATA = {
           '70/70 asserções de API no Newman e 29/29 casos de UI no Robot Framework, verdes contra o sistema real',
           'Autenticação JWT com RBAC de 3 perfis (Administrador, Analista, Colaborador)',
           '27 diagramas UML e DAS no modelo 4+1 de Kruchten',
-          'Engine de varredura e disparo de phishing são simulados — a plataforma (auth, RBAC, persistência, dashboard) é real'
+          'Engine de varredura e disparo de phishing são simulados — a plataforma (auth, RBAC, persistência, dashboard) é real',
+          'Mais de mil testes de backend (integração e pentest) e CI no GitHub Actions contra PostgreSQL 17 a cada pull request',
+          'App mobile complementar em React Native + Expo com o módulo de phishing simulado'
         ]
       },
       en: {
@@ -392,12 +394,14 @@ const SITE_DATA = {
           '70/70 API assertions in Newman and 29/29 UI cases in Robot Framework, green against the real system',
           'JWT authentication with 3-role RBAC (Admin, Analyst, Collaborator)',
           '27 UML diagrams and a 4+1 Kruchten architecture document',
-          'Scanning and phishing engines are simulated — the platform itself (auth, RBAC, persistence, dashboard) is real'
+          'Scanning and phishing engines are simulated — the platform itself (auth, RBAC, persistence, dashboard) is real',
+          'Over a thousand backend tests (integration and pentest) and GitHub Actions CI against PostgreSQL 17 on every pull request',
+          'Companion mobile app in React Native + Expo with the simulated phishing module'
         ]
       },
-      stack: ['React 18', 'TypeScript', 'TailwindCSS', 'Node.js', 'Express', 'Prisma', 'PostgreSQL', 'JWT', 'Docker', 'Postman/Newman', 'Robot Framework'],
+      stack: ['React 18', 'TypeScript', 'TailwindCSS', 'Node.js', 'Express', 'Prisma', 'PostgreSQL', 'JWT', 'Docker', 'Postman/Newman', 'Robot Framework', 'Playwright', 'GitHub Actions'],
       repo: 'https://github.com/Leonardolraf/Baluarte',
-      demo: null
+      demo: 'https://baluarte-security.vercel.app'
     },
 
     {
@@ -519,6 +523,87 @@ const SITE_DATA = {
       demo: null
     },
 
+    /* --- Em desenvolvimento: repositorios privados, sem link de repo nem demo.
+           Conteudo tirado do README de cada repositorio. --- */
+    {
+      id: 'voltedge',
+      nome: 'VoltEdge',
+      status: 'dev',
+      destaque: true,
+      pt: {
+        desc: 'Suíte portátil de telemetria, benchmark, teste de estresse e otimização para Windows 10/11, com interface em C# (WPF, .NET 10) e núcleo em Rust.',
+        destaques: [
+          'Workspace Cargo com o núcleo em Rust exposto à interface C# por P/Invoke, trocando dados em JSON',
+          'Benchmark de disco que emite eventos em JSON Lines com esquema versionado, lidos pela interface linha a linha',
+          'Testes de estabilidade de CPU, memória e GPU com watchdog para erro, travamento e temperatura'
+        ]
+      },
+      en: {
+        desc: 'Portable telemetry, benchmark, stress-testing and optimization suite for Windows 10/11, with a C# (WPF, .NET 10) interface and a Rust core.',
+        destaques: [
+          'Cargo workspace with the Rust core exposed to the C# interface via P/Invoke, exchanging JSON',
+          'Disk benchmark emitting JSON Lines events with a versioned schema, read by the interface line by line',
+          'CPU, memory and GPU stability tests with a watchdog for errors, hangs and temperature'
+        ]
+      },
+      stack: ['Rust', 'C#', '.NET 10', 'WPF', 'P/Invoke'],
+      repo: null,
+      demo: null
+    },
+
+    {
+      id: 'manutencao-veiculos',
+      nome: 'Controle de Manutenção de Veículos',
+      nomeEn: 'Vehicle Maintenance Tracker',
+      status: 'dev',
+      destaque: true,
+      pt: {
+        desc: 'Registra revisões, trocas de óleo e pneus; calcula quando cada serviço vence cruzando quilometragem, ritmo de uso e severidade; e consolida o histórico num dossiê verificável para a revenda. API, site e app mobile.',
+        destaques: [
+          'Histórico de manutenção encadeado por hash, com detecção de adulteração provada por teste',
+          'Guarda de odômetro e aplicação de severidade cobertas por testes automatizados',
+          'PostgreSQL com Row Level Security e ambiente completo em Docker Compose'
+        ]
+      },
+      en: {
+        desc: 'Records services, oil and tire changes; works out when each service is due by combining mileage, usage pace and severity; and consolidates the history into a verifiable dossier for resale. API, web app and mobile app.',
+        destaques: [
+          'Hash-chained maintenance history, with tamper detection proven by tests',
+          'Odometer guard and severity rules covered by automated tests',
+          'PostgreSQL with Row Level Security and a full Docker Compose environment'
+        ]
+      },
+      stack: ['Python', 'FastAPI', 'PostgreSQL', 'React', 'Vite', 'Expo', 'Docker'],
+      repo: null,
+      demo: null
+    },
+
+    {
+      id: 'promptforge',
+      nome: 'PromptForge',
+      status: 'dev',
+      destaque: true,
+      pt: {
+        desc: 'Transforma uma ideia solta em um único prompt otimizado para geração de texto, imagem, código ou vídeo. Sem login: o histórico fica no próprio navegador.',
+        destaques: [
+          'Backend numa única Netlify Function que alterna entre provedores de LLM com fallback automático',
+          'Chaves dos provedores ficam só no servidor, com limite de requisições por IP',
+          'Frontend em HTML, CSS e JavaScript puro, sem framework e sem etapa de build'
+        ]
+      },
+      en: {
+        desc: 'Turns a rough idea into a single optimized prompt for text, image, code or video generation. No login: the history stays in the browser.',
+        destaques: [
+          'Backend in a single Netlify Function that switches between LLM providers with automatic fallback',
+          'Provider keys stay on the server only, with per-IP rate limiting',
+          'Plain HTML, CSS and JavaScript frontend, no framework and no build step'
+        ]
+      },
+      stack: ['JavaScript', 'Node.js', 'Netlify Functions', 'LLM APIs'],
+      repo: null,
+      demo: null
+    },
+
     {
       id: 'analise-risco-credito',
       imagem: 'assets/img/ia-credito.webp',
@@ -631,6 +716,60 @@ const SITE_DATA = {
       },
       stack: ['C++17', 'Backtracking', 'DFS'],
       repo: 'https://github.com/Leonardolraf/backtracking',
+      demo: null
+    },
+
+    {
+      id: 'baluarte-mobile',
+      nome: 'Baluarte Mobile',
+      status: 'repo',
+      destaque: false,
+      pt: {
+        desc: 'App do Baluarte com o módulo de phishing simulado: campanhas, nova campanha com modelo e grupo-alvo, detalhes e treinamentos. Roda em modo demo ou contra a API real, com JWT em armazenamento seguro.',
+        destaques: []
+      },
+      en: {
+        desc: 'Baluarte app with the simulated phishing module: campaigns, new campaign with template and target group, details and training. Runs in demo mode or against the real API, with the JWT in secure storage.',
+        destaques: []
+      },
+      stack: ['React Native', 'Expo', 'TypeScript'],
+      repo: 'https://github.com/Leonardolraf/Baluarte-Mobile',
+      demo: null
+    },
+
+    {
+      id: 'gameplay-app',
+      nome: 'GamePlay',
+      status: 'repo',
+      destaque: false,
+      pt: {
+        desc: 'App mobile a partir do protótipo GamePlay (NLW Together): login, home com filtro por categoria, detalhes do servidor e agendamento de partidas. Roda no Expo Go e no navegador.',
+        destaques: []
+      },
+      en: {
+        desc: 'Mobile app built from the GamePlay (NLW Together) prototype: login, home with category filter, server details and match scheduling. Runs on Expo Go and in the browser.',
+        destaques: []
+      },
+      stack: ['React Native', 'Expo', 'TypeScript'],
+      repo: 'https://github.com/Leonardolraf/GamePlay-App',
+      demo: null
+    },
+
+    {
+      id: 'mylist',
+      nome: 'MyList',
+      status: 'repo',
+      destaque: false,
+      pt: {
+        desc: 'Primeira etapa de um app de lista de tarefas: cabeçalho, campo de texto, botão de adicionar e contadores, componentizados a partir do protótipo no Figma.',
+        destaques: []
+      },
+      en: {
+        desc: 'First stage of a to-do list app: header, text input, add button and counters, split into components from the Figma prototype.',
+        destaques: []
+      },
+      stack: ['React Native', 'Expo', 'TypeScript'],
+      repo: 'https://github.com/Leonardolraf/mylist',
       demo: null
     }
   ],
