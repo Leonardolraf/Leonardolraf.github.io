@@ -46,7 +46,7 @@ const SITE_DATA = {
       /* documento */
       htmlLang: 'pt-BR',
       metaTitulo: 'Leonardo Rodrigues — Desenvolvedor Full-Stack',
-      metaDescricao: 'Portfolio de Leonardo Rodrigues, concluindo Engenharia de Software (2026.2) e desenvolvedor full-stack em Brasília. Projetos em TypeScript, React, Node, NestJS, Java e Python.',
+      metaDescricao: 'Portfolio de Leonardo Rodrigues, desenvolvedor full-stack em Brasília, com Engenharia de Software concluída na UCB. Projetos em TypeScript, React, Node, NestJS, Java e Python.',
 
       /* navegacao */
       navHome: 'Início',
@@ -70,14 +70,14 @@ const SITE_DATA = {
       heroTitulo1: 'Olá, eu sou o',
       heroNome: 'Leonardo',
       heroTitulo2: 'Eu construo software que resolve problemas reais.',
-      heroSub: 'Concluindo Engenharia de Software (2026.2) e desenvolvedor full-stack em Brasília. Trabalho com TypeScript, React, Node e Java — do banco de dados à interface.',
+      heroSub: 'Desenvolvedor full-stack em Brasília, com Engenharia de Software concluída na UCB (formatura em março de 2027). Trabalho com TypeScript, React, Node e Java — do banco de dados à interface.',
       ctaProjetos: 'Ver meus projetos',
       ctaGithub: 'GitHub',
       heroCodeArquivo: 'perfil.ts',
       heroCode: [
         'const leonardo = {',
         "  formacao: 'Engenharia de Software',",
-        "  formatura: '2026.2',",
+        "  formatura: '03/2027',",
         "  base: 'Brasília, DF',",
         "  foco: ['full-stack', 'IA', 'cibersegurança'],",
         '  emProducao: 2',
@@ -95,7 +95,7 @@ const SITE_DATA = {
       sobreLocalLabel: 'Localização',
       sobreLocalValor: 'Brasília, DF — Brasil',
       sobreFormacaoLabel: 'Formação',
-      sobreFormacaoValor: 'Engenharia de Software — conclusão em 2026.2',
+      sobreFormacaoValor: 'Engenharia de Software — concluída (formatura em 03/2027)',
       sobreUniversidadeLabel: 'Instituição',
       sobreUniversidadeValor: 'Universidade Católica de Brasília (UCB)',
       sobreFocoLabel: 'Áreas de interesse',
@@ -169,7 +169,7 @@ const SITE_DATA = {
       /* documento */
       htmlLang: 'en',
       metaTitulo: 'Leonardo Rodrigues — Full-Stack Developer',
-      metaDescricao: 'Portfolio of Leonardo Rodrigues, final-year Software Engineering student and full-stack developer based in Brasília, Brazil. Projects in TypeScript, React, Node, NestJS, Java and Python.',
+      metaDescricao: 'Portfolio of Leonardo Rodrigues, full-stack developer based in Brasília, Brazil, with a completed Software Engineering degree from UCB. Projects in TypeScript, React, Node, NestJS, Java and Python.',
 
       /* navegacao */
       navHome: 'Home',
@@ -193,14 +193,14 @@ const SITE_DATA = {
       heroTitulo1: "Hi, I'm",
       heroNome: 'Leonardo',
       heroTitulo2: 'I build software that solves real problems.',
-      heroSub: 'Final-year Software Engineering student and full-stack developer based in Brasília, Brazil. I work with TypeScript, React, Node and Java — from the database to the interface.',
+      heroSub: 'Full-stack developer based in Brasília, Brazil, with a completed Software Engineering degree from UCB (graduation ceremony in March 2027). I work with TypeScript, React, Node and Java — from the database to the interface.',
       ctaProjetos: 'View my work',
       ctaGithub: 'GitHub',
       heroCodeArquivo: 'profile.ts',
       heroCode: [
         'const leonardo = {',
         "  degree: 'Software Engineering',",
-        "  graduation: '2026.2',",
+        "  graduation: '03/2027',",
         "  based: 'Brasília, Brazil',",
         "  focus: ['full-stack', 'AI', 'cybersecurity'],",
         '  inProduction: 2',
@@ -218,7 +218,7 @@ const SITE_DATA = {
       sobreLocalLabel: 'Location',
       sobreLocalValor: 'Brasília, Brazil',
       sobreFormacaoLabel: 'Education',
-      sobreFormacaoValor: 'Software Engineering — graduating in 2026.2',
+      sobreFormacaoValor: 'Software Engineering — completed (graduation ceremony 03/2027)',
       sobreUniversidadeLabel: 'Institution',
       sobreUniversidadeValor: 'Universidade Católica de Brasília (UCB)',
       sobreFocoLabel: 'Areas of interest',
@@ -301,7 +301,7 @@ const SITE_DATA = {
   stats: [
     { valor: '39', pt: 'Repositórios públicos', en: 'Public repositories', icone: 'repo' },
     { valor: '2', pt: 'Aplicações em produção', en: 'Applications in production', icone: 'rocket' },
-    { valor: '2026.2', naoAnimar: true, pt: 'Formatura em Eng. de Software', en: 'Graduating in Software Engineering', icone: 'graduation' },
+    { valor: '03/2027', naoAnimar: true, pt: 'Formatura em Eng. de Software', en: 'Software Engineering graduation', icone: 'graduation' },
     { valor: '8', pt: 'Certificações', en: 'Certifications', icone: 'certificate' }
   ],
 
@@ -793,8 +793,8 @@ const SITE_DATA = {
      SOBRE — texto corrido da secao "Sobre mim".
   --------------------------------------------------------------------- */
   sobre: {
-    pt: 'Estou no último semestre de Engenharia de Software na Universidade Católica de Brasília, com formatura prevista para 2026.2, e já atuo profissionalmente na área: sou Auxiliar de Tecnologia na Biomessenger, onde faço troubleshooting, manutenção e testagem de código, além de QA em maquinários de controle de fluxo de acessos em escolas. Antes disso, passei um ano e quatro meses como estagiário na Superintendência Regional da Polícia Federal no DF. Trabalho principalmente com TypeScript e React no front, Node/NestJS e Java no back, e tenho interesse forte em inteligência artificial e cibersegurança — áreas que orientaram meu TCC. Gosto de resolver problemas reais: dos meus projetos, os que mais me ensinaram foram os que alguém de fato usou.',
-    en: "I'm in my final semester of Software Engineering at Universidade Católica de Brasília, graduating in the second half of 2026, and I already work in the field: I'm a Technology Assistant at Biomessenger, doing troubleshooting, maintenance and code testing, plus QA on access-control machinery deployed in schools. Before that, I spent one year and four months as an intern at the Brazilian Federal Police's Federal District Regional Office. I work mainly with TypeScript and React on the front end, Node/NestJS and Java on the back end, and I have a strong interest in artificial intelligence and cybersecurity — the areas that shaped my capstone project. I like solving real problems: the projects that taught me the most were the ones someone actually used."
+    pt: 'Concluí o curso de Engenharia de Software na Universidade Católica de Brasília, com formatura marcada para março de 2027, e já atuo profissionalmente na área: sou Auxiliar de Tecnologia na Biomessenger, onde faço troubleshooting, manutenção e testagem de código, além de QA em maquinários de controle de fluxo de acessos em escolas. Antes disso, passei um ano e quatro meses como estagiário na Superintendência Regional da Polícia Federal no DF. Trabalho principalmente com TypeScript e React no front, Node/NestJS e Java no back, e tenho interesse forte em inteligência artificial e cibersegurança — áreas que orientaram meu TCC. Gosto de resolver problemas reais: dos meus projetos, os que mais me ensinaram foram os que alguém de fato usou.',
+    en: "I've completed my Software Engineering degree at Universidade Católica de Brasília, with the graduation ceremony set for March 2027, and I already work in the field: I'm a Technology Assistant at Biomessenger, doing troubleshooting, maintenance and code testing, plus QA on access-control machinery deployed in schools. Before that, I spent one year and four months as an intern at the Brazilian Federal Police's Federal District Regional Office. I work mainly with TypeScript and React on the front end, Node/NestJS and Java on the back end, and I have a strong interest in artificial intelligence and cybersecurity — the areas that shaped my capstone project. I like solving real problems: the projects that taught me the most were the ones someone actually used."
   },
 
   /* ---------------------------------------------------------------------
@@ -859,7 +859,7 @@ const SITE_DATA = {
     {
       id: 'ucb-engenharia-software',
       tipo: 'formacao',
-      atual: true,
+      atual: false,
       periodo: { pt: '2023.1 — 2026.2', en: '2023.1 — 2026.2' },
       cargo: {
         pt: 'Bacharelado em Engenharia de Software',
@@ -870,8 +870,8 @@ const SITE_DATA = {
         en: 'Universidade Católica de Brasília (UCB)'
       },
       desc: {
-        pt: 'Conclusão prevista para o segundo semestre de 2026.',
-        en: 'Expected graduation in the second half of 2026.'
+        pt: 'Curso concluído. Formatura em março de 2027.',
+        en: 'Degree completed. Graduation ceremony in March 2027.'
       },
       tags: { pt: [], en: [] }
     }
